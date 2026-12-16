@@ -8,7 +8,7 @@ enterprise ColdFusion applications.
 
 The project is inspired by my professional experience
 supporting the Oregon Department of Transportation
-(ODOT) FSMIS application during its ColdFusion 2023
+(ODOT) applications during its ColdFusion 2023
 migration.
 
 It demonstrates key considerations involved in
