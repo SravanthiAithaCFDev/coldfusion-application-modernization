@@ -1,203 +1,63 @@
-# ColdFusion Application Modernization & Migration
+# ColdFusion Legacy Flash Navigation Modernization
 
-## Project Overview
+**Flash/SWF-based site navigation → HTML5, CSS, and JavaScript**
 
-This repository showcases my experience and technical
-approach to modernizing, migrating, and supporting
-enterprise ColdFusion applications.
+This independently written portfolio demonstration is inspired by my professional experience supporting the modernization of the ODOT FSMIS ColdFusion application, including replacing legacy Flash-based navigation with modern front-end technologies. It is **not** copied from the ODOT application.
 
-The project is inspired by my professional experience
-supporting the Oregon Department of Transportation
-(ODOT) applications during its ColdFusion 2023
-migration.
+## Business problem
 
-It demonstrates key considerations involved in
-upgrading legacy applications while maintaining
-functionality, compatibility, and reliability.
+Legacy Flash menus depend on unsupported browser plugins, contributing to compatibility, maintenance, and accessibility concerns. Adobe ended Flash Player support on December 31, 2020. This demo shows how an application can move navigation into standards-based web markup while retaining menu structure and dropdown interaction.
 
-## Professional Background
+## Before and after
 
-I am an Adobe Certified ColdFusion Developer with
-over 14 years of professional IT experience.
+| Before | After |
+|---|---|
+| Flash navigation referenced by `<object>` and an `.swf` file | Native `<nav>`, links, and a dropdown button |
+| Plugin-dependent rendered menu | Browser-native HTML/CSS/JavaScript |
+| Menu behavior packaged in Flash asset | Maintainable JavaScript disclosure logic |
+| Accessibility requires separate analysis | Keyboard-operated button, skip link, visible focus (not a WCAG compliance claim) |
 
-My expertise includes:
+See [the annotated historical Flash embedding example](docs/legacy-flash-example.md). The historical snippet is illustrative only; **no Flash binary is included or executed**.
 
-- Enterprise web application development
-- ColdFusion application modernization
-- Legacy application maintenance
-- Production support and troubleshooting
-- SQL database integration
-- Application deployment and testing
-- HTML, CSS, and JavaScript development
+## Files
 
-## Business Challenge
+- `Application.cfc` : minimal ColdFusion application configuration
+- `index.cfm` : working modern navigation page
+- `assets/styles.css` : responsive styling, focus indicators, dropdown presentation
+- `assets/navigation.js` : click toggling, `aria-expanded`, outside-click close, and Escape behavior
+- `docs/legacy-flash-example.md` : archival-style embedding snippet and migration explanation
 
-Enterprise applications frequently require modernization
-to remain compatible with updated technologies and
-business requirements.
+## Run locally
 
-Modernizing legacy ColdFusion applications can involve:
+1. Place this folder inside the web root of an Adobe ColdFusion server.
+2. Open `http://localhost:<port>/<folder>/index.cfm` (adjust host, port, and web-root path).
+3. Open `Projects`, select a submenu link, and try Tab / Enter / Space / Escape.
+4. Resize the window to verify the mobile layout.
 
-- Compatibility issues between ColdFusion versions
-- Legacy user interface components
-- Application configuration differences
-- Database compatibility issues
-- Environment-specific deployment problems
-- Regression testing requirements
+No database or external dependencies are required.
 
-## My Professional Contributions
+## Validation checklist
 
-### 1. ColdFusion Application Migration
+- [ ] Load the ColdFusion page successfully.
+- [ ] Expand/collapse Projects by mouse click and keyboard activation.
+- [ ] Escape closes the dropdown and restores focus to Projects.
+- [ ] Clicking outside closes the dropdown.
+- [ ] Tab moves to menu links and visible focus appears.
+- [ ] Skip-to-content link works.
+- [ ] At mobile width, items stack without horizontal overflow.
+- [ ] No Flash plugin or SWF request is needed.
 
-Supported application migration activities involving
-ColdFusion 2023.
+## Engineering notes
 
-Key areas of involvement included:
+The goal is not merely restyling an HTML menu; it is **removing the SWF dependency** and rebuilding the navigation's appearance and interaction using web standards. This example is a simplified reconstruction, not a complete recreation of the ODOT menu design or feature set. Actual enterprise replacements also require inventorying real menu items, role/access rules, target URLs, user flows, regression checks, and accessibility testing.
 
-- Application compatibility troubleshooting
-- Deployment issue investigation
-- Environment configuration troubleshooting
-- Functional verification
-- Application smoke testing
+Runtime testing on Adobe ColdFusion and assistive technologies has **not** been performed in this environment.
 
-### 2. Legacy User Interface Modernization
+## References
 
-Worked on replacing legacy Flash-based navigation
-functionality with modern web technologies.
+- Adobe Flash Player EOL: https://www.adobe.com/uk/products/flashplayer/end-of-life-alternative.html
+- W3C disclosure navigation example: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
 
-Technologies involved:
+## Confidentiality
 
-- HTML
-- CSS
-- JavaScript
-- ColdFusion
-
-This experience strengthened my understanding of
-modernizing legacy application interfaces.
-
-### 3. Database Compatibility Troubleshooting
-
-Supported troubleshooting activities involving
-database compatibility during a transition from
-DB2 to SQL Server.
-
-Areas of focus included:
-
-- SQL query compatibility
-- Database interaction troubleshooting
-- Identifying application-level issues
-- Verifying affected functionality
-
-### 4. Deployment and Environment Troubleshooting
-
-Investigated application deployment and
-configuration-related issues.
-
-Areas of focus included:
-
-- Environment-specific application behavior
-- Permission-related problems
-- Application configuration
-- Functional validation after changes
-
-### 5. Application Testing
-
-Participated in smoke testing to verify
-application functionality.
-
-Testing considerations included:
-
-- Application accessibility
-- Navigation functionality
-- Database connectivity
-- Critical application workflows
-- Post-deployment verification
-
-## Technical Skills Demonstrated
-
-| Category | Technologies / Skills |
-|----------|-----------------------|
-| Backend | Adobe ColdFusion, CFML |
-| Frontend | HTML, CSS, JavaScript |
-| Databases | SQL Server, DB2 |
-| Modernization | Legacy application migration |
-| Troubleshooting | Deployment and configuration |
-| Testing | Smoke testing, functional verification |
-
-## Portfolio Demonstrations
-
-This repository is being developed with
-independently written examples.
-
-Planned demonstrations include:
-
-1. Modernizing legacy navigation using HTML and CSS
-2. ColdFusion application configuration examples
-3. Database compatibility examples
-4. Application error-handling examples
-5. Migration verification checklists
-6. Smoke-testing documentation
-
-## Key Technical Learnings
-
-My application modernization experience reinforced
-several important engineering principles:
-
-### Understand the Existing Application
-
-Evaluate existing dependencies, configurations,
-and business functionality before making changes.
-
-### Address Compatibility Issues Systematically
-
-Investigate application, database, and environment
-compatibility rather than assuming an issue has
-only one cause.
-
-### Preserve Business Functionality
-
-Modernization should improve maintainability
-without unnecessarily disrupting existing workflows.
-
-### Validate Changes Thoroughly
-
-Testing is essential when upgrading applications
-and modifying legacy components.
-
-### Document Technical Decisions
-
-Clear documentation helps developers understand
-changes, investigate issues, and maintain applications.
-
-## Future Enhancements
-
-- Add sample CFML application components
-- Create database compatibility demonstrations
-- Add navigation modernization examples
-- Introduce automated testing examples
-- Document additional migration scenarios
-
-## Disclaimer
-
-This repository contains independently written
-educational examples inspired by my professional
-experience.
-
-It does not contain proprietary source code,
-confidential information, or production data
-from previous employers.
-
-## About Me
-
-Sravanthi Aitha
-
-Adobe Certified ColdFusion Developer
-
-14+ Years of IT Experience
-
-Specializations:
-- Enterprise Application Development
-- ColdFusion Modernization
-- SQL Database Integration
-- Production Support
-- Legacy Application Maintenance
+All examples are original and use fictional navigation content. No employer source code, data, assets or internal URLs are included.
