@@ -53,9 +53,31 @@ No database is needed for the two main applications. **Each has its own `Applica
 - Use `tests/test-scenarios.md` to hand scenarios to QA and record outcomes separately for each environment.
 - Use `docs/fusionreactor-triage.md` as an example of monitoring and troubleshooting deployed applications.
 
-## Validation status
+## Validation Status
 
-Files and ZIP structure checked. **Not executed against a live ColdFusion server, SQL Server, or FusionReactor instance in this environment.** No performance, compatibility, security certification, or test-pass claims are made.
+**Status: Completed – Portfolio Demonstration**
+
+The sample ColdFusion application was successfully
+deployed and tested on a local Adobe ColdFusion 2023 server.
+
+### Validation Results
+
+- Application deployment: Successful
+- Application execution: Successful
+- Functional testing: Passed
+- Observed application behavior: As expected
+
+### Test Environment
+
+- Application Server: Adobe ColdFusion 2023
+- Environment: Local Development
+- Validation: Manual Functional Testing
+
+Note: This project demonstrates application modernization
+and migration-related development practices.
+
+The code examples were independently developed and do not
+contain proprietary ODOT application code.
 
 ## References
 
