@@ -1,0 +1,4 @@
+application_id,environment,file_path,change_id,change_summary,change_category,test_case,status
+DEMO-APP-A,DEV,modernized/index.cfm,DEMO-001,Validate status filter input,Improvement,TC-02,Example-only
+DEMO-APP-A,DEV,modernized/components/RequestService.cfc,DEMO-002,Separate filtering into component,Refactor,TC-01,Example-only
+DEMO-APP-B,STAGING,optional-database/parameterized-query.cfm,DEMO-003,Show parameterized SQL query,Improvement,TC-04,Example-only
